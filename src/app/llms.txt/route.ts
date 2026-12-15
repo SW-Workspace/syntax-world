@@ -25,7 +25,7 @@ ${TEAM.map(p => `- ${p.name} (@${p.alias}) — ${p.role.es}. ${p.sameAs.join(" �
 
 ## Proyectos
 - Mineavatar: plataforma tipo NameMC para jugadores de Minecraft (skins en 3D, historial, capas, rankings, servidores, login). PHP, Three.js y API de Mojang. Código, despliegue y dominio a cargo de Syntax World.
-- Flomeco: sitio web de una empresa de agricultura ecológica — https://v0-flomeco-website-design.vercel.app/
+- Flomeco: sitio web de una empresa de agricultura ecológica
 - OFICODEX: sitio web de una empresa de servicios informáticos
 
 ## Preguntas frecuentes
