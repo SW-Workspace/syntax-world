@@ -1,0 +1,62 @@
+[
+ {
+  "q": {
+   "es": "¿Cuánto cuesta un proyecto?",
+   "en": "How much does a project cost?"
+  },
+  "a": {
+   "es": "Los proyectos empiezan desde 300 USD y el precio final depende de lo que necesites. Tras la primera llamada recibes un precio cerrado por escrito que no cambia salvo que cambie el alcance.",
+   "en": "Projects start from 300 USD and the final price depends on what you need. After the first call you get a fixed written price that only changes if the scope does."
+  }
+ },
+ {
+  "q": {
+   "es": "¿Cuánto tardan en entregar?",
+   "en": "How long does it take?"
+  },
+  "a": {
+   "es": "Depende del tamaño del proyecto. Junto con el precio te damos una fecha de entrega por escrito, y desde la primera semana ves avances reales.",
+   "en": "It depends on the size of the project. Along with the price you get a delivery date in writing, and you see real progress from the first week."
+  }
+ },
+ {
+  "q": {
+   "es": "¿Trabajan con clientes de otros países?",
+   "en": "Do you work with clients abroad?"
+  },
+  "a": {
+   "es": "Sí. Trabajamos 100 % en remoto y ya hemos hecho proyectos para empresas y clientes de otros países, como España.",
+   "en": "Yes. We work 100% remotely and have already delivered for companies and clients in other countries, such as Spain."
+  }
+ },
+ {
+  "q": {
+   "es": "No sé nada técnico, ¿es un problema?",
+   "en": "I'm not technical — is that a problem?"
+  },
+  "a": {
+   "es": "Al contrario. Tú pones el negocio y nosotros traducimos. Nunca vas a recibir un correo que no entiendas.",
+   "en": "Quite the opposite. You bring the business, we translate. You'll never get an email you can't understand."
+  }
+ },
+ {
+  "q": {
+   "es": "¿También hacen diseño o redes sociales?",
+   "en": "Do you also do design or social media?"
+  },
+  "a": {
+   "es": "Sí. Diseñamos interfaces (UI/UX) y llevamos redes sociales como community managers. Puedes pedirlo por separado o junto con tu web o app.",
+   "en": "Yes. We design interfaces (UI/UX) and run social media as community managers. Ask for it on its own or alongside your website or app."
+  }
+ },
+ {
+  "q": {
+   "es": "¿Cómo agendo una llamada?",
+   "en": "How do I book a call?"
+  },
+  "a": {
+   "es": "Abre el chat de abajo a la derecha, elige día y hora, y te llega la invitación de Google Calendar al instante.",
+   "en": "Open the chat in the bottom-right corner, pick a day and time, and the Google Calendar invite lands in your inbox right away."
+  }
+ }
+]

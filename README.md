@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Syntax World
 
-## Getting Started
+Sitio web de [Syntax World](https://github.com/JunLovin): webs, apps, bots, automatización, IA, auditorías, diseño y clases.
 
-First, run the development server:
+Hecho con **Next.js 15 (App Router)**, desplegado en **Vercel**.
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # build de producción
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Ruta | Qué es |
+| --- | --- |
+| `src/app/(es)` | Página en español (`/`) |
+| `src/app/(en)/en` | Página en inglés (`/en`) |
+| `src/content/markup.json` | HTML de la página (se renderiza en el servidor, 100 % indexable) |
+| `src/content/page.css`, `chat.css` | Estilos |
+| `src/components/SiteClient.tsx` | Chat de reservas, cambio de idioma y animaciones |
+| `src/lib/motion.js` | Animaciones (GSAP): focos del hero, git log, cursor |
+| `src/lib/site.ts` | Datos de marca, equipo, servicios y textos SEO |
+| `src/components/JsonLd.tsx` | Datos estructurados (Organization, Person, FAQPage, servicios) |
+| `src/app/sitemap.ts`, `robots.ts`, `manifest.ts`, `llms.txt` | SEO y visibilidad en buscadores con IA |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## SEO
 
-## Learn More
+- Metadatos completos por idioma, canonical y `hreflang` (es / en / x-default).
+- Open Graph y Twitter Card con imagen de marca.
+- JSON-LD: `Organization` + `ProfessionalService`, cada miembro como `Person`, catálogo de servicios, `FAQPage` y reseña.
+- `robots.txt` abierto a Google, Bing y a los rastreadores de asistentes de IA (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…).
+- `/llms.txt` con un resumen de la marca para asistentes de IA.
+- Fuentes autoalojadas y página estática (buenos Core Web Vitals).
 
-To learn more about Next.js, take a look at the following resources:
+### Variable de entorno opcional
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`NEXT_PUBLIC_SITE_URL` — dominio definitivo (p. ej. `https://syntaxworld.dev`). Si no se define, se usa el dominio de producción de Vercel.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Analíticas
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel Web Analytics y Speed Insights ya están integrados. Actívalos en el proyecto de Vercel (pestaña *Analytics*).
+Eventos de conversión: `Abrir chat`, `Abrir agenda`, `Servicio elegido`, `Llamada agendada`, `Cambiar idioma`.
