@@ -10,7 +10,7 @@ export function llmsTxt(full: boolean) {
   const services = SERVICES.map(s => full
     ? `### ${s.es.name} (${s.en.name})\n${u(href("es", "service", s.es.slug))} · ${u(href("en", "service", s.en.slug))}\n\n${s.es.lead}\n\nIncluye:\n${list(s.es.includes)}\n\nPara quién:\n${list(s.es.forWho)}\n\nPreguntas:\n${list(s.es.faq.map(([q, a]) => `${q} ${a}`))}`
     : `- [${s.es.name}](${u(href("es", "service", s.es.slug))}) (${s.en.name}): ${s.es.desc}`).join(full ? "\n\n" : "\n");
-  const team = TEAM.map(p => `- [${p.name}](${u(href("es", "team", p.slug))}) (@${p.alias}), ${p.role.es}.${full ? ` ${p.bio.es}` : ""} ${p.sameAs.join(" · ")}`).join("\n");
+  const team = TEAM.map(p => `- [${p.name}](${u(href("es", "team", p.slug))}) (@${p.alias}), ${p.role.es}.${full ? ` ${p.bio.es}` : ""} ${[p.email, ...p.sameAs].join(" · ")}`).join("\n");
   const projects = PROJECTS.map(p => `- [${p.name}](${u(href("es", "project", p.slug))}): ${p.summary.es}${full ? ` ${p.body.es.join(" ")}${p.features ? ` Funcionalidades: ${p.features.es.join(", ")}.` : ""}${p.stack.length ? ` Tecnologías: ${p.stack.join(", ")}.` : ""}` : ""}`).join("\n");
   const posts = [...POSTS.es.map(p => ({ p, l: "es" as const })), ...POSTS.en.map(p => ({ p, l: "en" as const }))].map(({ p, l }) =>
     `- [${p.title}](${u(href(l, "blog", p.slug))})${l === "en" ? " (English)" : ""}: ${full ? p.summary.join(" ") : p.description}`).join("\n");

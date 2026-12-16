@@ -11,6 +11,8 @@
 .sw-launcher-ic { position: relative; display: grid; place-items: center; width: 18px; height: 18px; flex: none; }
 .sw-panel { position: fixed; right: 16px; bottom: 70px; z-index: 72; width: min(360px, calc(100vw - 32px)); height: min(520px, calc(100svh - 96px)); display: flex; flex-direction: column; border-radius: 16px; border: 1px solid rgba(255,255,255,.09); background: #0e0c15; box-shadow: 0 24px 64px -16px rgba(0,0,0,.85); overflow: hidden; transform-origin: bottom right; transition: opacity .2s ease, transform .26s cubic-bezier(.2,.8,.2,1), visibility .26s; opacity: 0; transform: translateY(10px) scale(.98); pointer-events: none; visibility: hidden; }
 .sw-panel.is-open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+.sw-panel.is-cal { width: min(460px, calc(100vw - 32px)); height: min(780px, calc(100svh - 96px)); }
+.sw-cal { flex: none; align-self: stretch; height: 640px; border: 0; border-radius: 12px; background: #fff; }
 .sw-head { display: flex; align-items: center; gap: 11px; padding: 12px 10px 12px 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
 .sw-avatar { position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
 .sw-online { position: absolute; right: -3px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: #22e0e0; border: 2px solid #0e0c15; }

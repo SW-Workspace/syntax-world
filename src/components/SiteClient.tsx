@@ -3,7 +3,7 @@
 import React from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { T, SLOTS } from "@/lib/chat-strings";
+import { T, SLOTS, BOOKING_URL } from "@/lib/chat-strings";
 import { initMotion, initSpot, initCursor } from "@/lib/motion";
 
 type Lang = "es" | "en";
@@ -132,6 +132,8 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
   }
   askDay() {
     const L = this.L();
+    // With Google Calendar connected, its booking page takes over: real availability, Meet link and invites.
+    if (BOOKING_URL) { this.track("Abrir calendario", { servicio: this.state.b.service || "" }); return this.bot(L.askCal, [this.opt(L.o_back, () => this.start(true))], "cal"); }
     const days: Date[] = [];
     const d = new Date(); d.setHours(0, 0, 0, 0);
     while (days.length < 5) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d)); }
@@ -225,7 +227,7 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
           {s.lang === "es" ? "Agendar con syntax-ai" : "Book with syntax-ai"}
         </button>
 
-        <div role="dialog" aria-label="syntax-ai" aria-hidden={!s.chatOpen} className={"sw-panel" + (s.chatOpen ? " is-open" : "")}>
+        <div role="dialog" aria-label="syntax-ai" aria-hidden={!s.chatOpen} className={"sw-panel" + (s.chatOpen ? " is-open" : "") + (s.step === "cal" ? " is-cal" : "")}>
           <div className="sw-head">
             <span aria-hidden="true" className="sw-avatar"><Mark id="swMkC" size={20} /><span className="sw-online" /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -243,6 +245,7 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
           <div ref={this.listRef} data-chatlist="1" aria-live="polite" className="sw-list">
             {s.msgs.map(m => <div key={m.id} className={m.bot ? "sw-msg bot" : "sw-msg user"}>{m.text}</div>)}
             {s.typing && <div className="sw-msg bot sw-typing"><span /><span /><span /></div>}
+            {s.step === "cal" && !s.typing && <iframe className="sw-cal" src={BOOKING_URL} title={s.lang === "es" ? "Elige día y hora" : "Pick a day and time"} />}
             {!!s.done && !s.typing && (
               <div className="sw-done">
                 <div className="sw-done-k">
