@@ -28,12 +28,6 @@ function Mark({ id, size }: { id: string; size: number }) {
 }
 export const MARK_D = "M59.0 32.0C59.0 46.91168975830078 46.91168975830078 59.0 32.0 59.0C21.161989212036133 59.0 11.815446853637695 52.614261627197266 7.517594814300537 43.400001525878906H41.79999923706055C43.56731033325195 43.400001525878906 45.0 41.96731185913086 45.0 40.20000076293945C45.0 38.43268966674805 43.56731033325195 37.0 41.79999923706055 37.0H5.462056636810303C5.158662796020508 35.37968063354492 5.0 33.70836639404297 5.0 32.0C5.0 17.08831214904785 17.08831214904785 5.0 32.0 5.0C42.8380126953125 5.0 52.18455505371094 11.385740280151367 56.48240661621094 20.600000381469727H22.200000762939453C20.432689666748047 20.600000381469727 19.0 22.03268814086914 19.0 23.799999237060547C19.0 25.567310333251953 20.432689666748047 27.0 22.200000762939453 27.0H58.53794479370117C58.841339111328125 28.62032127380371 59.0 30.2916316986084 59.0 32.0Z";
 
-function L2({ es, en }: { es: string; en: string }) {
-  return (
-    <span data-i="1"><span data-t="es">{es}</span><span data-t="en">{en}</span></span>
-  );
-}
-
 type State = {
   lang: Lang; chatOpen: boolean; teaser: boolean; msgs: Msg[]; typing: boolean; step: string;
   opts: Opt[]; b: any; fName: string; fEmail: string; formError: boolean; done: any;
@@ -94,14 +88,10 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
     if (this._ctx) this._ctx.revert();
   }
 
-  // Switch language in place (no reload, no layout shift) and keep the URL/indexable route in sync.
+  // Each URL serves a single language (better for search engines), so switching loads the other page.
   setLang(lang: Lang) {
-    this.setState({ lang });
-    document.querySelector("[data-l]")?.setAttribute("data-l", lang);
-    document.documentElement.lang = lang;
-    const path = lang === "en" ? "/en" : "/";
-    if (location.pathname !== path) history.replaceState(null, "", path + location.hash);
     this.track("Cambiar idioma", { idioma: lang });
+    location.assign((lang === "en" ? "/en" : "/") + location.hash);
   }
 
   // ---------- chat ----------
@@ -232,7 +222,7 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
               ? <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5.5l4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
               : <Mark id="swMkL" size={18} />}
           </span>
-          <L2 es="Agendar con syntax-ai" en="Book with syntax-ai" />
+          {s.lang === "es" ? "Agendar con syntax-ai" : "Book with syntax-ai"}
         </button>
 
         <div role="dialog" aria-label="syntax-ai" aria-hidden={!s.chatOpen} className={"sw-panel" + (s.chatOpen ? " is-open" : "")}>
@@ -240,7 +230,7 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
             <span aria-hidden="true" className="sw-avatar"><Mark id="swMkC" size={20} /><span className="sw-online" /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div className="sw-title">syntax-ai</div>
-              <div className="sw-sub"><L2 es="Agenda directo en Google Calendar" en="Books straight into Google Calendar" /></div>
+              <div className="sw-sub">{s.lang === "es" ? "Agenda directo en Google Calendar" : "Books straight into Google Calendar"}</div>
             </div>
             <button type="button" className="sw-icon-btn lg" onClick={() => this.resetChat()} aria-label={s.lang === "es" ? "Reiniciar conversación" : "Restart conversation"}>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /><path d="M2.5 2.5v3h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -257,11 +247,11 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
               <div className="sw-done">
                 <div className="sw-done-k">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.4" /><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  <L2 es="Cita confirmada" en="Call booked" />
+                  {s.lang === "es" ? "Cita confirmada" : "Call booked"}
                 </div>
                 <div className="sw-done-t">{L.title + " · " + s.done.service}</div>
                 <div className="sw-done-w">{s.done.dayLabel + " · " + s.done.time + " · " + L.minutes}</div>
-                <a href={s.done.gcal} target="_blank" rel="noopener" className="sw-btn-solid"><L2 es="Añadir a Google Calendar" en="Add to Google Calendar" /></a>
+                <a href={s.done.gcal} target="_blank" rel="noopener" className="sw-btn-solid">{s.lang === "es" ? "Añadir a Google Calendar" : "Add to Google Calendar"}</a>
               </div>
             )}
           </div>
@@ -280,7 +270,7 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
                 {s.opts.map((o, i) => <button key={i} type="button" data-chip="1" disabled={o.off} onClick={o.go}>{o.label}</button>)}
               </div>
             )}
-            <div className="sw-note"><L2 es="Llamada de 30 min · Google Meet · Gratis" en="30-min call · Google Meet · Free" /></div>
+            <div className="sw-note">{s.lang === "es" ? "Llamada de 30 min · Google Meet · Gratis" : "30-min call · Google Meet · Free"}</div>
           </div>
         </div>
       </div>
