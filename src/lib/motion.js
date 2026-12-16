@@ -37,7 +37,7 @@ export function initMotion(self) {
 
 
       const bars = q("[data-codebar]");
-      gsap.timeline({ repeat: -1, repeatDelay: 1.2, scrollTrigger: { trigger: "#servicios", start: "top 80%", toggleActions: "play pause resume pause" } })
+      if (bars.length) gsap.timeline({ repeat: -1, repeatDelay: 1.2, scrollTrigger: { trigger: "#servicios", start: "top 80%", toggleActions: "play pause resume pause" } })
         .fromTo(bars, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", stagger: 0.14 })
         .to(bars, { scaleX: 0, duration: 0.35, ease: "power2.in", stagger: 0.05 }, "+=1.8");
 
@@ -66,7 +66,7 @@ export function initMotion(self) {
       }
 
       const bub = q("[data-bubble]");
-      gsap.set(bub, { opacity: 0 });
+      if (bub.length === 2) gsap.set(bub, { opacity: 0 });
       if (bub.length === 2) gsap.timeline({ repeat: -1, repeatDelay: 1, scrollTrigger: { trigger: "#servicios", start: "top 80%", toggleActions: "play pause resume pause" } })
         .set(bub, { opacity: 0, scale: 0.8, y: 8 })
         .to(bub[0], { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2)", transformOrigin: "left bottom" })
@@ -146,6 +146,13 @@ export function initMotion(self) {
         else gsap.to(paths, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut", stagger: 0.3, delay: hero ? 1.2 : 0.5, scrollTrigger: hero ? undefined : { trigger: svg, start: "top 88%", once: true } });
       });
 
+
+      // Subpages: [data-rise] elements and the children of [data-stagger] rise in as they scroll into view.
+      const rise = q("[data-rise], [data-stagger] > *");
+      if (rise.length) {
+        gsap.set(rise, { opacity: 0, y: 28 });
+        ST.batch(rise, { start: "top 92%", once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 0.7, ease, stagger: 0.08, overwrite: true }) });
+      }
 
       const big = q("[data-bigtext]")[0];
       if (big) gsap.fromTo(big, { xPercent: 0 }, { xPercent: -35, ease: "none", scrollTrigger: { trigger: "#contacto", start: "top bottom", end: "bottom top", scrub: 0.5 } });

@@ -32,3 +32,21 @@ export function buildMetadata(lang: Lang): Metadata {
     formatDetection: { telephone: false, email: false, address: false },
   };
 }
+
+// Metadata for blog, service, project and team pages. `alt` is the same page in the other language, if it exists.
+// The share image comes from the opengraph-image.tsx next to each page.
+export function pageMeta(lang: Lang, o: { title: string; description: string; path: string; alt?: string; published?: string; modified?: string }): Metadata {
+  const base = { url: o.path, siteName: "Syntax World", title: o.title, description: o.description, locale: COPY[lang].locale };
+  return {
+    title: o.title,
+    description: o.description,
+    alternates: {
+      canonical: o.path,
+      languages: o.alt ? { [lang]: o.path, [lang === "es" ? "en" : "es"]: o.alt, "x-default": lang === "es" ? o.path : o.alt } : undefined,
+    },
+    openGraph: o.published
+      ? { ...base, type: "article", publishedTime: o.published, modifiedTime: o.modified ?? o.published }
+      : { ...base, type: "website" },
+    twitter: { card: "summary_large_image", title: o.title, description: o.description },
+  };
+}
