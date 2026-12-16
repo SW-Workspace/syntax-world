@@ -39,6 +39,6 @@ export const T = {
 };
 // Google Calendar appointment schedule embed URL (Calendar → Create → Appointment schedule → Share → Website embed → inline).
 // Set, the chat shows it after the service step: real availability, Meet link and invites. Empty: the chat's own day/time picker.
-export const BOOKING_URL = "";
+export const BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2GotscAWoWTF0Iih8Hvi8qyObFrtIY8H_BxAaX3qbC-IOPLE8FUI4pyMMznW-y2eDaTDqWCWKP?gv=true";
 export const SLOTS = ["10:00", "11:30", "15:00", "17:30"];
 

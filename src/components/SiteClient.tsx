@@ -245,7 +245,7 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
           <div ref={this.listRef} data-chatlist="1" aria-live="polite" className="sw-list">
             {s.msgs.map(m => <div key={m.id} className={m.bot ? "sw-msg bot" : "sw-msg user"}>{m.text}</div>)}
             {s.typing && <div className="sw-msg bot sw-typing"><span /><span /><span /></div>}
-            {s.step === "cal" && !s.typing && <iframe className="sw-cal" src={BOOKING_URL} title={s.lang === "es" ? "Elige día y hora" : "Pick a day and time"} />}
+            {s.step === "cal" && !s.typing && <iframe className="sw-cal" src={BOOKING_URL + "&hl=" + s.lang} title={s.lang === "es" ? "Elige día y hora" : "Pick a day and time"} />}
             {!!s.done && !s.typing && (
               <div className="sw-done">
                 <div className="sw-done-k">
