@@ -1,9 +1,19 @@
-import { BRAND, FAQ, SERVICES, SITE_URL, TEAM, COPY, TESTIMONIAL, type Lang } from "@/lib/site";
+import { BRAND, FAQ, SITE_URL, TEAM, COPY, TESTIMONIAL, href, type Lang } from "@/lib/site";
+import { SERVICES } from "@/content/services";
+
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const ORG_REF = { "@type": "Organization", "@id": ORG_ID, name: BRAND.name, url: SITE_URL, logo: `${SITE_URL}${BRAND.logo}` };
+export const personId = (slug: string) => `${SITE_URL}/#${slug}`;
+
+export function Ld({ data }: { data: object }) {
+  const json = JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c");
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}
 
 // Structured data so search engines and AI assistants understand who Syntax World is, what it offers and who is on the team.
 export default function JsonLd({ lang }: { lang: Lang }) {
   const url = lang === "en" ? `${SITE_URL}/en` : SITE_URL;
-  const orgId = `${SITE_URL}/#organization`;
+  const orgId = ORG_ID;
   const graph = [
     {
       "@type": ["Organization", "ProfessionalService"],
@@ -22,8 +32,8 @@ export default function JsonLd({ lang }: { lang: Lang }) {
       knowsLanguage: ["es", "en"],
       knowsAbout: ["Desarrollo web", "Next.js", "React", "Node.js", "Python", "PHP", "Swift", "Electron", "Three.js", "Bots de WhatsApp", "Bots de Discord", "Automatización", "Inteligencia artificial", "Análisis de datos", "Diseño UI/UX", "Auditoría de código", "Community management"],
       sameAs: BRAND.sameAs,
-      founder: { "@id": `${SITE_URL}/#said-ruiz` },
-      employee: TEAM.map(p => ({ "@id": `${SITE_URL}/#${p.name.toLowerCase().replace(/\s+/g, "-")}` })),
+      founder: { "@id": personId("said-ruiz") },
+      employee: TEAM.map(p => ({ "@id": personId(p.slug) })),
       contactPoint: { "@type": "ContactPoint", contactType: "sales", email: BRAND.email, availableLanguage: ["Spanish", "English"] },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -31,7 +41,7 @@ export default function JsonLd({ lang }: { lang: Lang }) {
         itemListElement: SERVICES.map(s => ({
           "@type": "Offer",
           priceSpecification: { "@type": "PriceSpecification", minPrice: 300, priceCurrency: "USD" },
-          itemOffered: { "@type": "Service", name: s[lang], description: s.desc[lang], provider: { "@id": orgId } },
+          itemOffered: { "@type": "Service", name: s[lang].name, description: s[lang].desc, url: SITE_URL + href(lang, "service", s[lang].slug), provider: { "@id": orgId } },
         })),
       },
       review: {
@@ -43,8 +53,9 @@ export default function JsonLd({ lang }: { lang: Lang }) {
     },
     ...TEAM.map(p => ({
       "@type": "Person",
-      "@id": `${SITE_URL}/#${p.name.toLowerCase().replace(/\s+/g, "-")}`,
+      "@id": personId(p.slug),
       name: p.name,
+      url: `${SITE_URL}${href(lang, "team", p.slug)}`,
       alternateName: p.alias,
       jobTitle: p.role[lang],
       image: `${SITE_URL}${p.image}`,
@@ -77,6 +88,5 @@ export default function JsonLd({ lang }: { lang: Lang }) {
       mainEntity: FAQ.map(f => ({ "@type": "Question", name: f.q[lang], acceptedAnswer: { "@type": "Answer", text: f.a[lang] } })),
     },
   ];
-  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+  return <Ld data={{ "@graph": graph }} />;
 }

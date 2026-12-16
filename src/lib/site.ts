@@ -1,7 +1,7 @@
 import faq from "@/content/faq.json";
 
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")).replace(/\/$/, "");
+// Canonical domain: Vercel redirects syntaxworld.site to www, so every URL we publish uses www.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.syntaxworld.site").replace(/\/$/, "");
 
 export type Lang = "es" | "en";
 
@@ -22,36 +22,64 @@ export const BRAND = {
 };
 
 export const TEAM = [
-  { name: "Said Ruiz", alias: "JunLovin", role: { es: "Fundador · Ingeniero de software", en: "Founder · Software engineer" }, image: "/img/said.jpg",
+  { slug: "said-ruiz", name: "Said Ruiz", alias: "JunLovin", role: { es: "Fundador · Ingeniero de software", en: "Founder · Software engineer" }, image: "/img/said.jpg",
+    bio: { es: "Ingeniero de software autodidacta. Lleva más de año y medio trabajando para empresas internacionales y más de 7 clientes ya confiaron en él. Es quien habla contigo desde el primer día.",
+      en: "Self-taught software engineer. Over a year and a half working for international companies, and more than 7 clients have trusted him. He's the one you talk to from day one." },
     sameAs: ["https://saidr.dev", "https://github.com/JunLovin", "https://linkedin.com/in/saidre20"] },
-  { name: "Santiago Parra", alias: "Lobosanplay", role: { es: "IA y análisis de datos", en: "AI & data analysis" }, image: "/img/santiago.jpg",
+  { slug: "santiago-parra", name: "Santiago Parra", alias: "Lobosanplay", role: { es: "IA y análisis de datos", en: "AI & data analysis" }, image: "/img/santiago.jpg",
+    bio: { es: "Se encarga de todo lo que lleva inteligencia artificial: chatbots, automatizaciones inteligentes y análisis de datos que te ayudan a decidir mejor. También desarrolla para la web.",
+      en: "Owns everything AI: chatbots, smart automations and data analysis that helps you make better decisions. He also builds for the web." },
     sameAs: ["https://santiago-parra-dev.vercel.app", "https://github.com/Lobosanplay", "https://www.linkedin.com/in/santiago-miguel-parra/"] },
-  { name: "Aram Musset", alias: "RamCode", role: { es: "Desarrollador de software", en: "Software developer" }, image: "/img/aram.jpg",
+  { slug: "aram-musset", name: "Aram Musset", alias: "RamCode", role: { es: "Desarrollador de software", en: "Software developer" }, image: "/img/aram.jpg",
+    bio: { es: "Estudia Desarrollo de Software en el ITLA y ya ha entregado proyectos a varios clientes en España. Se asegura de que lo que construimos sea sólido por dentro.",
+      en: "Studies Software Development at ITLA and has already delivered projects for several clients in Spain. He makes sure what we build is solid under the hood." },
     sameAs: ["https://aram-musset.vercel.app/", "https://github.com/RamCodeZ3", "https://www.linkedin.com/in/aram-musset-z3/"] },
 ];
 
-export const SERVICES: { es: string; en: string; desc: { es: string; en: string } }[] = [
-  { es: "Desarrollo web y de apps a medida", en: "Custom web & app development",
-    desc: { es: "Webs, apps móviles y apps de escritorio (Swift, Electron), del boceto al lanzamiento.", en: "Websites, mobile apps and desktop apps (Swift, Electron), from sketch to launch." } },
-  { es: "Automatización, bots e inteligencia artificial", en: "Automation, bots & AI",
-    desc: { es: "Bots para WhatsApp, Discord o Telegram, integraciones y flujos con IA.", en: "Bots for WhatsApp, Discord or Telegram, integrations and AI-powered workflows." } },
-  { es: "Análisis de datos", en: "Data analysis",
-    desc: { es: "Datos que te ayudan a decidir mejor.", en: "Data that helps you make better decisions." } },
-  { es: "Auditorías de código, rendimiento y seguridad", en: "Code, performance & security audits",
-    desc: { es: "Qué arreglar, por qué importa y en qué orden.", en: "What to fix, why it matters and in what order." } },
-  { es: "Clases y asesorías de programación", en: "Programming classes & consulting",
-    desc: { es: "Clases 1 a 1 sobre tu propio proyecto y asesoría a equipos.", en: "1-on-1 classes on your own project and team consulting." } },
-  { es: "Diseño UI/UX", en: "UI/UX design",
-    desc: { es: "Interfaces claras que convierten.", en: "Clear interfaces that convert." } },
-  { es: "Community management", en: "Community management",
-    desc: { es: "Gestión de redes sociales.", en: "Social media management." } },
+type L10n = Record<Lang, string>;
+export type Project = { slug: string; name: string; image: string; kind: L10n; summary: L10n; stack: string[]; body: Record<Lang, string[]>; features?: Record<Lang, string[]> };
+
+export const PROJECTS: Project[] = [
+  { slug: "mineavatar", name: "Mineavatar", image: "/img/mineavatar.jpg", stack: ["PHP", "Three.js", "Mojang API"],
+    kind: { es: "Plataforma web", en: "Web platform" },
+    summary: { es: "Plataforma tipo NameMC para jugadores de Minecraft: skins en 3D, historial, capas, rankings, servidores y login. Código, despliegue y dominio a cargo de Syntax World.",
+      en: "A NameMC-style platform for Minecraft players: 3D skins, history, capes, rankings, servers and login. Code, deployment and domain handled by Syntax World." },
+    body: {
+      es: ["Mineavatar es una plataforma para la comunidad de Minecraft, al estilo de NameMC: reúne en un solo sitio lo que un jugador quiere ver de un perfil, empezando por su skin renderizada en 3D.",
+        "Lo hicimos todo: el diseño, el código, el despliegue y el dominio. Es nuestro proyecto más completo hasta ahora.",
+        "En el servidor usamos PHP; en el navegador, Three.js para mostrar las skins en 3D; y la API de Mojang para obtener los datos de cada jugador."],
+      en: ["Mineavatar is a platform for the Minecraft community, in the style of NameMC: it brings together everything a player wants to see on a profile, starting with their skin rendered in 3D.",
+        "We did it all: design, code, deployment and domain. It's our most complete build so far.",
+        "PHP runs the server; Three.js renders the skins in 3D in the browser; and the Mojang API provides each player's data."] },
+    features: {
+      es: ["Visor de skins en 3D", "Historial y descarga de skins", "Capas", "Ranking de la skin del día", "Servidores más jugados", "Likes y favoritos", "Registro e inicio de sesión"],
+      en: ["3D skin viewer", "Skin history and downloads", "Capes", "Skin-of-the-day ranking", "Most-played servers", "Likes and favourites", "Sign-up and login"] } },
+  { slug: "flomeco", name: "Flomeco", image: "/img/flomeco.jpg", stack: [],
+    kind: { es: "Sitio web", en: "Website" },
+    summary: { es: "Sitio web de Flomeco, empresa de agricultura ecológica, diseñado y desarrollado por Syntax World de la primera idea al lanzamiento.",
+      en: "Website for Flomeco, an organic farming company, designed and built by Syntax World from first idea to launch." },
+    body: {
+      es: ["Flomeco es una empresa de agricultura ecológica. Diseñamos y desarrollamos su presencia en internet de la primera idea al lanzamiento."],
+      en: ["Flomeco is an organic farming company. We designed and built their home on the web from first idea to launch."] } },
+  { slug: "oficodex", name: "OFICODEX", image: "/img/oficodex.jpg", stack: [],
+    kind: { es: "Sitio web", en: "Website" },
+    summary: { es: "Sitio web de OFICODEX, empresa de servicios informáticos, diseñado y desarrollado por Syntax World de principio a fin.",
+      en: "Website for OFICODEX, an IT services company, designed and built by Syntax World end to end." },
+    body: {
+      es: ["OFICODEX es una empresa de servicios informáticos. Diseñamos y desarrollamos el sitio web de la marca de principio a fin."],
+      en: ["OFICODEX is an IT services company. We designed and built the brand's website end to end."] } },
 ];
+
+// Spanish lives at the root, English under /en, with localized section names.
+const SECTION = { service: { es: "/servicios", en: "/en/services" }, blog: { es: "/blog", en: "/en/blog" }, project: { es: "/proyectos", en: "/en/projects" }, team: { es: "/equipo", en: "/en/team" } };
+export const href = (lang: Lang, section?: keyof typeof SECTION, slug?: string) =>
+  !section ? (lang === "en" ? "/en" : "/") : SECTION[section][lang] + (slug ? `/${slug}` : "");
 
 export const COPY = {
   es: {
     title: "Syntax World — Desarrollo web, apps, bots y automatización a medida",
     short: "Syntax World",
-    description: "Equipo de desarrolladores que crea webs, apps móviles y de escritorio, bots, automatizaciones con IA, auditorías, diseño UI/UX y clases de programación. Precio cerrado por escrito, respuesta el mismo día y proyectos desde 300 USD.",
+    description: "Webs, apps, bots de WhatsApp y automatizaciones con IA a medida. Precio cerrado por escrito, respuesta el mismo día y proyectos desde 300 USD.",
     keywords: ["desarrollo web", "desarrollo de software a medida", "agencia de desarrollo web", "desarrollo de apps", "apps móviles", "apps de escritorio Swift", "Electron", "bots de WhatsApp", "bots de Discord", "automatización con IA", "chatbots", "auditoría de código", "clases de programación", "diseño UI/UX", "community management", "Next.js", "React", "Syntax World"],
     ogTitle: "Syntax World · Software que vende",
     ogDesc: "Webs, apps, bots, automatización, IA, auditorías, diseño y clases. Llamada de 30 min gratis.",
@@ -60,7 +88,7 @@ export const COPY = {
   en: {
     title: "Syntax World — Custom websites, apps, bots & automation",
     short: "Syntax World",
-    description: "A developer team building websites, mobile and desktop apps, bots, AI automations, audits, UI/UX design and programming classes. Fixed written price, same-day replies and projects from 300 USD.",
+    description: "Custom websites, apps, WhatsApp bots and AI automations. Fixed written price, same-day replies and projects from 300 USD.",
     keywords: ["web development", "custom software development", "web development agency", "app development", "mobile apps", "Swift desktop apps", "Electron", "WhatsApp bots", "Discord bots", "AI automation", "chatbots", "code audit", "programming classes", "UI/UX design", "community management", "Next.js", "React", "Syntax World"],
     ogTitle: "Syntax World · Software that sells",
     ogDesc: "Websites, apps, bots, automation, AI, audits, design and classes. Free 30-min call.",
@@ -72,5 +100,7 @@ export const FAQ = faq as { q: Record<Lang, string>; a: Record<Lang, string> }[]
 
 export const TESTIMONIAL = {
   es: "Syntax World son desarrolladores muy apasionados que, si les gusta lo que desarrollan, pueden hacer maravillas de corazón. También entienden a las personas y, a pesar de las adversidades, logran dejar satisfechas a sus clientas. Estoy muy feliz por los servicios que estos desarrolladores me han brindado.",
+  en: "Syntax World are truly passionate developers who, when they love what they build, can work wonders from the heart. They also understand people and, despite the setbacks, manage to leave their clients happy. I'm very glad about the services these developers gave me.",
   author: "Clienta de Mineavatar",
+  project: "mineavatar",
 };
