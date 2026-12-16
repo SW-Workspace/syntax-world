@@ -140,6 +140,49 @@ export function ProjectPage({ lang, slug }: { lang: Lang; slug: string }) {
 
 /* ---------- team member ---------- */
 const TM = { es: { articles: "Artículos", cta: (n: string) => `Trabaja con ${n} y el resto del equipo.` }, en: { articles: "Articles", cta: (n: string) => `Work with ${n} and the rest of the team.` } };
+
+// Each profile has its own look: accent colour, the way the name enters, a photo treatment and a hero scene that
+// loops (motion.js: [data-name], [data-play]). Chips and scenes only restate what the bio and the home cards say.
+type L10n = Record<Lang, string>;
+type Step = { cls: string; t?: L10n; temp?: true; bar?: true; pop?: L10n };
+const LOOK: Record<string, { accent: string; name: string; note: L10n; chips: L10n[]; top: L10n; steps: Step[] }> = {
+  "said-ruiz": {
+    accent: "#ff3d8a", name: "rise",
+    note: { es: "te responde él primero", en: "he'll answer you first" },
+    chips: [{ es: "fundador", en: "founder" }, { es: "autodidacta", en: "self-taught" }, { es: "+7 clientes", en: "7+ clients" }],
+    top: { es: "Said · en línea", en: "Said · online" },
+    steps: [
+      { cls: "them", t: { es: "Hola, tengo una idea para mi negocio 👀", en: "Hi, I've got an idea for my business 👀" } },
+      { cls: "temp", temp: true },
+      { cls: "me", t: { es: "¡Cuéntame! Hoy mismo te digo cómo lo haría.", en: "Tell me! I'll tell you how I'd build it today." } },
+      { cls: "seen", t: { es: "visto ✓✓ · respondido el mismo día", en: "seen ✓✓ · replied the same day" } },
+    ] },
+  "santiago-parra": {
+    accent: "#a98bff", name: "scramble",
+    note: { es: "si se repite, lo automatiza", en: "if it repeats, he automates it" },
+    chips: [{ es: "IA", en: "AI" }, { es: "chatbots", en: "chatbots" }, { es: "datos", en: "data" }],
+    top: { es: "automatizar.py · corriendo", en: "automate.py · running" },
+    steps: [
+      { cls: "row", bar: true, pop: { es: "auto ✓", en: "auto ✓" }, t: { es: "Responder WhatsApp", en: "Answer WhatsApp" } },
+      { cls: "row", bar: true, pop: { es: "auto ✓", en: "auto ✓" }, t: { es: "Pasar pedidos a Excel", en: "Copy orders to Excel" } },
+      { cls: "row", bar: true, pop: { es: "auto ✓", en: "auto ✓" }, t: { es: "Enviar facturas", en: "Send invoices" } },
+      { cls: "ok", t: { es: "3 tareas menos para ti, cada día", en: "3 fewer chores for you, every day" } },
+    ] },
+  "aram-musset": {
+    accent: "#22e0e0", name: "type",
+    note: { es: "si se cae, él lo levanta", en: "if it breaks, he fixes it" },
+    chips: [{ es: "ITLA", en: "ITLA" }, { es: "clientes en España", en: "clients in Spain" }, { es: "código sólido", en: "solid code" }],
+    top: { es: "$ estado --produccion", en: "$ status --production" },
+    steps: [
+      { cls: "down", t: { es: "● api caída · 03:12", en: "● api down · 03:12" } },
+      { cls: "row", bar: true, t: { es: "↻ Aram está en ello", en: "↻ Aram is on it" } },
+      { cls: "ok", t: { es: "✓ build  ✓ tests  ✓ deploy", en: "✓ build  ✓ tests  ✓ deploy" } },
+      { cls: "up", t: { es: "● en línea de nuevo", en: "● back online" } },
+    ] },
+};
+// Around the photo, clear of the scene card that overlaps its bottom-left corner.
+const CHIP_AT: React.CSSProperties[] = [{ top: "7%", left: "-4%" }, { top: "38%", right: "-4%", animationDelay: "-1.2s" }, { top: "58%", left: "-3%", animationDelay: "-2.4s" }];
+
 export const memberParams = () => TEAM.map(p => ({ slug: p.slug }));
 export function memberMeta(lang: Lang, slug: string) {
   const m = findMember(slug);
@@ -147,17 +190,38 @@ export function memberMeta(lang: Lang, slug: string) {
 }
 
 export function MemberPage({ lang, slug }: { lang: Lang; slug: string }) {
-  const m = findMember(slug), posts = POSTS[lang].filter(p => p.author === slug), t = TM[lang];
+  const m = findMember(slug), posts = POSTS[lang].filter(p => p.author === slug), t = TM[lang], look = LOOK[slug], key = slug.split("-")[0];
   const url = SITE_URL + href(lang, "team", slug);
-  const photo = <Image src={m.image} width={800} height={800} alt={m.name} className="sp-portrait" priority sizes="(max-width: 900px) 100vw, 420px" />;
+  const stage = (
+    <div className={`sp-stage sp-look-${key}`} data-tilt="1">
+      <span data-hand="1" className="sp-stage-note">{look.note[lang]}</span>
+      <div className="sp-pic">
+        <div className="sp-photo"><Image src={m.image} width={800} height={800} alt={m.name} className="sp-portrait" priority sizes="(max-width: 900px) 100vw, 440px" /></div>
+        {look.chips.map((c, i) => <span key={c.en} className="sp-chip" style={CHIP_AT[i]}>{c[lang]}</span>)}
+      </div>
+      <div className="sp-w" data-play="1" aria-hidden="true">
+        <p className="sp-w-top">{look.top[lang]}</p>
+        {look.steps.map((s, i) => (
+          <p key={i} data-step={s.temp ? "temp" : "1"} className={`sp-w-${s.cls}`}>
+            {s.temp ? <><i /><i /><i /></> : <span>{s.t![lang]}</span>}
+            {s.bar && <b className="sp-w-bar"><i data-bar="1" /></b>}
+            {s.pop && <em data-pop="1">{s.pop[lang]}</em>}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
   return (
-    <SubPage lang={lang} wide ctaTitle={t.cta(m.name.split(" ")[0])} crumbs={[[lang === "es" ? "Equipo" : "Team", `${href(lang)}#equipo`], [m.name, href(lang, "team", slug)]]} alt={href(other(lang), "team", slug)}>
+    <SubPage lang={lang} wide accent={look.accent} email={m.email} ctaTitle={t.cta(m.name.split(" ")[0])} crumbs={[[lang === "es" ? "Equipo" : "Team", `${href(lang)}#equipo`], [m.name, href(lang, "team", slug)]]} alt={href(other(lang), "team", slug)}>
       <Ld data={{
         "@type": "ProfilePage", "@id": `${url}#page`, url, inLanguage: lang,
-        mainEntity: { "@type": "Person", "@id": personId(m.slug), name: m.name, alternateName: m.alias, jobTitle: m.role[lang], description: m.bio[lang], image: SITE_URL + m.image, url, sameAs: m.sameAs, worksFor: ORG_REF },
+        mainEntity: { "@type": "Person", "@id": personId(m.slug), name: m.name, alternateName: m.alias, jobTitle: m.role[lang], description: m.bio[lang], email: m.email, image: SITE_URL + m.image, url, sameAs: m.sameAs, worksFor: ORG_REF },
       }} />
-      <Hero lang={lang} kicker={<><span className="sp-alias">@{m.alias}</span> · {m.role[lang]}</>} title={m.name} lead={m.bio[lang]} action="openBooking" side={photo}>
-        <div className="sp-links" data-hero="1">{m.sameAs.map(u => <a key={u} href={u} target="_blank" rel="noopener me" className="sp-pill">{new URL(u).hostname.replace(/^www\./, "")}</a>)}</div>
+      <Hero lang={lang} kicker={<><span className="sp-alias">@{m.alias}</span> · {m.role[lang]}</>} title={m.name} nameFx={look.name} lead={m.bio[lang]} action="openBooking" side={stage}>
+        <div className="sp-links" data-hero="1">
+          <a href={`mailto:${m.email}`} className="sp-pill sp-mail">✉ {m.email}</a>
+          {m.sameAs.map(u => <a key={u} href={u} target="_blank" rel="noopener me" className="sp-pill">{new URL(u).hostname.replace(/^www\./, "")}</a>)}
+        </div>
       </Hero>
       {posts.length > 0 && (
         <>

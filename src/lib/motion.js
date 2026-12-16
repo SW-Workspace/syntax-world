@@ -154,6 +154,64 @@ export function initMotion(self) {
         ST.batch(rise, { start: "top 92%", once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 0.7, ease, stagger: 0.08, overwrite: true }) });
       }
 
+      // Team profiles: the name enters in the member's own way (rise, scramble or type), the photo tilts with the
+      // pointer and the hero scene plays its steps on a loop (typing dots, progress bars, status pops).
+      q("[data-name]").forEach(el => {
+        const text = el.textContent, mode = el.dataset.name;
+        el.setAttribute("aria-label", text);
+        el.textContent = "";
+        if (mode === "rise") {
+          const chars = [];
+          text.split(" ").forEach((w, i) => {
+            if (i) el.append(" ");
+            const word = document.createElement("span");
+            word.style.cssText = "display:inline-block;white-space:nowrap";
+            for (const ch of w) { const c = document.createElement("span"); c.textContent = ch; c.style.display = "inline-block"; word.append(c); chars.push(c); }
+            el.append(word);
+          });
+          gsap.from(chars, { yPercent: 90, rotate: 12, opacity: 0, duration: 0.9, ease: "back.out(1.8)", stagger: 0.05, delay: 0.6 });
+          return;
+        }
+        // The untyped / undecoded rest stays in the layout so nothing shifts.
+        const done = document.createTextNode(""), rest = document.createElement("span");
+        rest.style.opacity = mode === "type" ? "0" : "0.5";
+        el.append(done);
+        if (mode === "type") { const caret = document.createElement("span"); caret.className = "sp-name-caret"; el.append(caret); }
+        el.append(rest);
+        const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ01#$%&";
+        const o = { p: 0 };
+        const paint = () => {
+          const k = Math.round(o.p * text.length);
+          done.data = text.slice(0, k);
+          rest.textContent = mode === "type" ? text.slice(k) : text.slice(k).replace(/\S/g, () => AZ[(Math.random() * AZ.length) | 0]);
+        };
+        paint();
+        gsap.to(o, { p: 1, duration: text.length * (mode === "type" ? 0.09 : 0.07), ease: "none", delay: 0.7, onUpdate: paint });
+      });
+
+      if (window.matchMedia("(pointer: fine)").matches) q("[data-tilt]").forEach(el => {
+        gsap.set(el, { transformPerspective: 900 });
+        const rx = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: "power3" }), ry = gsap.quickTo(el, "rotationY", { duration: 0.6, ease: "power3" });
+        el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 10); rx(((e.clientY - r.top) / r.height - 0.5) * -10); });
+        el.addEventListener("pointerleave", () => { rx(0); ry(0); });
+      });
+
+      q("[data-play]").forEach(box => {
+        const steps = q(box.querySelectorAll("[data-step]")), bars = box.querySelectorAll("[data-bar]"), pops = box.querySelectorAll("[data-pop]");
+        gsap.set(steps, { opacity: 0 });
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.4, delay: 1.2, scrollTrigger: { trigger: box, start: "top 95%", toggleActions: "play pause resume pause" } })
+          .set(steps, { clearProps: "all" }).set(steps, { opacity: 0, y: 10 });
+        if (bars.length) tl.set(bars, { scaleX: 0 });
+        if (pops.length) tl.set(pops, { scale: 0 });
+        steps.forEach(s => {
+          tl.to(s, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, "+=0.35");
+          if (s.dataset.step === "temp") { tl.to(s, { height: 0, paddingTop: 0, paddingBottom: 0, marginBottom: 0, opacity: 0, duration: 0.25 }, "+=1.1"); return; }
+          s.querySelectorAll("[data-bar]").forEach(b => tl.to(b, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }));
+          s.querySelectorAll("[data-pop]").forEach(p => tl.to(p, { scale: 1, duration: 0.4, ease: "back.out(2.5)" }));
+        });
+        tl.to(steps, { opacity: 0, duration: 0.4 }, "+=2.8");
+      });
+
       const big = q("[data-bigtext]")[0];
       if (big) gsap.fromTo(big, { xPercent: 0 }, { xPercent: -35, ease: "none", scrollTrigger: { trigger: "#contacto", start: "top bottom", end: "bottom top", scrub: 0.5 } });
 
