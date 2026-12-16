@@ -22,15 +22,15 @@ export const BRAND = {
 };
 
 export const TEAM = [
-  { slug: "said-ruiz", name: "Said Ruiz", alias: "JunLovin", role: { es: "Fundador · Ingeniero de software", en: "Founder · Software engineer" }, image: "/img/said.jpg",
+  { slug: "said-ruiz", email: "mathiassaid7@gmail.com", name: "Said Ruiz", alias: "JunLovin", role: { es: "Fundador · Ingeniero de software", en: "Founder · Software engineer" }, image: "/img/said.jpg",
     bio: { es: "Ingeniero de software autodidacta. Lleva más de año y medio trabajando para empresas internacionales y más de 7 clientes ya confiaron en él. Es quien habla contigo desde el primer día.",
       en: "Self-taught software engineer. Over a year and a half working for international companies, and more than 7 clients have trusted him. He's the one you talk to from day one." },
     sameAs: ["https://saidr.dev", "https://github.com/JunLovin", "https://linkedin.com/in/saidre20"] },
-  { slug: "santiago-parra", name: "Santiago Parra", alias: "Lobosanplay", role: { es: "IA y análisis de datos", en: "AI & data analysis" }, image: "/img/santiago.jpg",
+  { slug: "santiago-parra", email: "parra.santiago2008@gmail.com", name: "Santiago Parra", alias: "Lobosanplay", role: { es: "IA y análisis de datos", en: "AI & data analysis" }, image: "/img/santiago.jpg",
     bio: { es: "Se encarga de todo lo que lleva inteligencia artificial: chatbots, automatizaciones inteligentes y análisis de datos que te ayudan a decidir mejor. También desarrolla para la web.",
       en: "Owns everything AI: chatbots, smart automations and data analysis that helps you make better decisions. He also builds for the web." },
     sameAs: ["https://santiago-parra-dev.vercel.app", "https://github.com/Lobosanplay", "https://www.linkedin.com/in/santiago-miguel-parra/"] },
-  { slug: "aram-musset", name: "Aram Musset", alias: "RamCode", role: { es: "Desarrollador de software", en: "Software developer" }, image: "/img/aram.jpg",
+  { slug: "aram-musset", email: "arammusset7@gmail.com", name: "Aram Musset", alias: "RamCode", role: { es: "Desarrollador de software", en: "Software developer" }, image: "/img/aram.jpg",
     bio: { es: "Estudia Desarrollo de Software en el ITLA y ya ha entregado proyectos a varios clientes en España. Se asegura de que lo que construimos sea sólido por dentro.",
       en: "Studies Software Development at ITLA and has already delivered projects for several clients in Spain. He makes sure what we build is solid under the hood." },
     sameAs: ["https://aram-musset.vercel.app/", "https://github.com/RamCodeZ3", "https://www.linkedin.com/in/aram-musset-z3/"] },

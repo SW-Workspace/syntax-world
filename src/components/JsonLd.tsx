@@ -58,6 +58,7 @@ export default function JsonLd({ lang }: { lang: Lang }) {
       url: `${SITE_URL}${href(lang, "team", p.slug)}`,
       alternateName: p.alias,
       jobTitle: p.role[lang],
+      email: p.email,
       image: `${SITE_URL}${p.image}`,
       worksFor: { "@id": orgId },
       sameAs: p.sameAs,

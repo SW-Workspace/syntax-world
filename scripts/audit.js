@@ -1,6 +1,7 @@
 // Site audit, run with Playwright CLI against a local production server (see README: "Pruebas").
 // Every sitemap URL at 375, 768 and 1440 px: status, horizontal overflow, one h1, meta/OG/canonical, JSON-LD,
 // console errors, broken images, animations that never finish, broken internal links and OG images.
+// eslint-disable-next-line @typescript-eslint/no-unused-expressions -- playwright-cli run-code takes a bare function
 async page => {
   const BASE = "http://localhost:3123";
   const local = u => u.replace(/^https:\/\/www\.syntaxworld\.site/, BASE);

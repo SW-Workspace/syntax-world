@@ -61,8 +61,8 @@ export function GitLog({ lang, items, cmd = "git log --oneline" }: { lang: Lang;
 }
 
 // Page hero: animated glow, staggered intro, optional call to action with the "30 min" note and trust checks.
-export function Hero({ lang, kicker, title, lead, action, secondary, side, children }: {
-  lang: Lang; kicker?: React.ReactNode; title: string; lead?: string; action?: string; secondary?: React.ReactNode; side?: React.ReactNode; children?: React.ReactNode;
+export function Hero({ lang, kicker, title, nameFx, lead, action, secondary, side, children }: {
+  lang: Lang; kicker?: React.ReactNode; title: string; nameFx?: string; lead?: string; action?: string; secondary?: React.ReactNode; side?: React.ReactNode; children?: React.ReactNode;
 }) {
   const t = UI[lang];
   return (
@@ -70,7 +70,7 @@ export function Hero({ lang, kicker, title, lead, action, secondary, side, child
       <div className="sp-glow" aria-hidden="true" />
       <div>
         {kicker && <p className="sp-kicker" data-hero="1">{kicker}</p>}
-        <h1 className="sp-h1" data-hero="1">{title}</h1>
+        <h1 className="sp-h1" data-hero="1" data-name={nameFx}>{title}</h1>
         {lead && <p className="sp-lead" data-hero="1">{lead}</p>}
         {children}
         {action && (
@@ -91,13 +91,14 @@ export function Hero({ lang, kicker, title, lead, action, secondary, side, child
 
 // Shared frame for blog, service, project and team pages: header, breadcrumbs (+ BreadcrumbList), social proof,
 // call to action (`action` opens the booking chat with a service already chosen), footer and the booking chat.
-export default function SubPage({ lang, crumbs, alt, wide, action = "openBooking", ctaTitle, children }: {
-  lang: Lang; crumbs: [name: string, path: string][]; alt: string; wide?: boolean; action?: string; ctaTitle?: string; children: React.ReactNode;
+// `accent` and `email` personalise team profiles: the member's colour and their own address in the call to action.
+export default function SubPage({ lang, crumbs, alt, wide, action = "openBooking", ctaTitle, accent, email = BRAND.email, children }: {
+  lang: Lang; crumbs: [name: string, path: string][]; alt: string; wide?: boolean; action?: string; ctaTitle?: string; accent?: string; email?: string; children: React.ReactNode;
 }) {
   const t = UI[lang], home = href(lang);
   const trail: [string, string][] = [[t.home, home], ...crumbs];
   return (
-    <div data-l={lang} className="sp">
+    <div data-l={lang} className={accent ? "sp sp-member" : "sp"} style={accent ? ({ "--acc": accent } as React.CSSProperties) : undefined}>
       <div data-scrollbar="1" className="sp-progress" />
       <div data-cur-ring="1" className="sp-cursor" />
       <Ld data={{ "@type": "BreadcrumbList", itemListElement: trail.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE_URL + path })) }} />
@@ -141,7 +142,7 @@ export default function SubPage({ lang, crumbs, alt, wide, action = "openBooking
           <p>{t.ctaP}</p>
           <div className="sp-actions">
             <button type="button" data-action={action} className="sp-btn">{t.cta}</button>
-            <a href={`mailto:${BRAND.email}`} className="sp-ghost">{BRAND.email}</a>
+            <a href={`mailto:${email}`} className="sp-ghost">{email}</a>
           </div>
           <HandNote>{t.ctaNote}</HandNote>
         </aside>
