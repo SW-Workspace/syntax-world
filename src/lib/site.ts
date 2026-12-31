@@ -77,21 +77,21 @@ export const href = (lang: Lang, section?: keyof typeof SECTION, slug?: string) 
 
 export const COPY = {
   es: {
-    title: "Syntax World — Desarrollo web, apps, bots y automatización a medida",
+    title: "Syntax World — Auditoría de seguridad para webs y apps hechas con IA",
     short: "Syntax World",
-    description: "Webs, apps, bots de WhatsApp y automatizaciones con IA a medida. Precio cerrado por escrito, respuesta el mismo día y proyectos desde 300 USD.",
-    keywords: ["desarrollo web", "desarrollo de software a medida", "agencia de desarrollo web", "desarrollo de apps", "apps móviles", "apps de escritorio Swift", "Electron", "bots de WhatsApp", "bots de Discord", "automatización con IA", "chatbots", "auditoría de código", "clases de programación", "diseño UI/UX", "community management", "Next.js", "React", "Syntax World"],
-    ogTitle: "Syntax World · Software que vende",
-    ogDesc: "Webs, apps, bots, automatización, IA, auditorías, diseño y clases. Llamada de 30 min gratis.",
+    description: "Auditamos la seguridad y el funcionamiento de webs y apps hechas con IA antes de lanzarlas. Revisión básica gratis de 30 min. Sin hallazgos, no pagas.",
+    keywords: ["auditoría de seguridad", "auditoría de seguridad web", "seguridad en apps hechas con IA", "revisión de seguridad gratis", "auditoría antes de lanzar a producción", "vibe coding", "Cursor", "Lovable", "Bolt", "Claude Code", "Supabase", "desarrollo web", "desarrollo de software a medida", "agencia de desarrollo web", "desarrollo de apps", "apps móviles", "apps de escritorio Swift", "Electron", "bots de WhatsApp", "bots de Discord", "automatización con IA", "chatbots", "auditoría de código", "clases de programación", "diseño UI/UX", "community management", "Next.js", "React", "Syntax World"],
+    ogTitle: "Syntax World · Hecho con IA, auditado",
+    ogDesc: "Revisión básica de seguridad gratis: 30 min en vivo. Auditoría completa desde 300 USD. Sin hallazgos, no pagas.",
     locale: "es_ES",
   },
   en: {
-    title: "Syntax World — Custom websites, apps, bots & automation",
+    title: "Syntax World — Security audits for AI-built websites & apps",
     short: "Syntax World",
-    description: "Custom websites, apps, WhatsApp bots and AI automations. Fixed written price, same-day replies and projects from 300 USD.",
-    keywords: ["web development", "custom software development", "web development agency", "app development", "mobile apps", "Swift desktop apps", "Electron", "WhatsApp bots", "Discord bots", "AI automation", "chatbots", "code audit", "programming classes", "UI/UX design", "community management", "Next.js", "React", "Syntax World"],
-    ogTitle: "Syntax World · Software that sells",
-    ogDesc: "Websites, apps, bots, automation, AI, audits, design and classes. Free 30-min call.",
+    description: "We audit the security and functionality of AI-built websites and apps before launch. Free 30-min basic security review. No findings, no fee.",
+    keywords: ["security audit", "web security audit", "AI-built app security", "free security review", "pre-launch audit", "vibe coding", "Cursor", "Lovable", "Bolt", "Claude Code", "Supabase", "web development", "custom software development", "web development agency", "app development", "mobile apps", "Swift desktop apps", "Electron", "WhatsApp bots", "Discord bots", "AI automation", "chatbots", "code audit", "programming classes", "UI/UX design", "community management", "Next.js", "React", "Syntax World"],
+    ogTitle: "Syntax World · Built with AI, audited",
+    ogDesc: "Free basic security review: 30 min, live. Full audit from 300 USD. No findings, no fee.",
     locale: "en_US",
   },
 };

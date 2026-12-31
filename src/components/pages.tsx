@@ -235,13 +235,13 @@ export function MemberPage({ lang, slug }: { lang: Lang; slug: string }) {
 
 /* ---------- service ---------- */
 const SV = {
-  es: { services: "Servicios", label: "Servicio", see: "Ver qué incluye ↓", includes: "Qué incluye", forWho: "Es para ti si…", how: "Cómo trabajamos", stack: "Con qué lo construimos",
+  es: { services: "Servicios", label: "Servicio", see: "Ver qué incluye ↓", includes: "Qué incluye", forWho: "Es para ti si…", how: "Cómo trabajamos", guarantee: "Nuestra triple garantía", stack: "Con qué lo construimos",
     work: "Proyectos que ya entregamos", read: "Para leer antes de decidir", faq: "Preguntas frecuentes", more: "También te puede interesar",
     steps: [["Hablamos", "30 minutos, gratis. Nos cuentas qué necesitas y te decimos con honestidad cómo lo haríamos."],
       ["Propuesta cerrada", "Alcance, plazo y precio por escrito. Si algo cambia, lo hablamos antes de tocarlo."],
       ["Avances cada semana", "Algo que puedes abrir y revisar, sin esperar meses para ver resultados."],
       ["Entrega", "Te lo entregamos todo funcionando. Y respondemos el mismo día, siempre."]] },
-  en: { services: "Services", label: "Service", see: "See what's included ↓", includes: "What's included", forWho: "It's for you if…", how: "How we work", stack: "What we build it with",
+  en: { services: "Services", label: "Service", see: "See what's included ↓", includes: "What's included", forWho: "It's for you if…", how: "How we work", guarantee: "Our triple guarantee", stack: "What we build it with",
     work: "Projects we've shipped", read: "Worth reading before you decide", faq: "FAQ", more: "You might also need",
     steps: [["We talk", "30 minutes, free. You tell us what you need and we tell you honestly how we'd do it."],
       ["Fixed proposal", "Scope, timeline and price in writing. If anything changes, we talk before touching it."],
@@ -260,12 +260,12 @@ export function ServicePage({ lang, slug }: { lang: Lang; slug: string }) {
   const projects = PROJECTS.filter(p => s.projects.includes(p.slug));
   const posts = POSTS[lang].filter(p => s.posts.includes(p.slug));
   return (
-    <SubPage lang={lang} wide action={s.action} crumbs={[[t.services, `${href(lang)}#servicios`], [c.name, href(lang, "service", slug)]]} alt={href(other(lang), "service", s[other(lang)].slug)}>
+    <SubPage lang={lang} wide action={s.action} cta={c.cta} ctaTitle={c.ctaTitle} ctaText={c.ctaText} crumbs={[[t.services, `${href(lang)}#servicios`], [c.name, href(lang, "service", slug)]]} alt={href(other(lang), "service", s[other(lang)].slug)}>
       <Ld data={{ "@graph": [
         { "@type": "Service", "@id": `${url}#service`, url, name: c.name, serviceType: c.name, description: c.description, inLanguage: lang, provider: ORG_REF, areaServed: ["Latinoamérica", "España", "Worldwide"] },
         { "@type": "FAQPage", "@id": `${url}#faq`, inLanguage: lang, mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       ] }} />
-      <Hero lang={lang} kicker={t.label} title={c.title} lead={c.lead} action={s.action} secondary={<a href="#incluye" className="sp-ghost">{t.see}</a>} side={<GitLog lang={lang} items={c.includes.slice(0, 4)} />} />
+      <Hero lang={lang} kicker={t.label} title={c.title} lead={c.lead} action={s.action} cta={c.cta} secondary={<a href="#incluye" className="sp-ghost">{t.see}</a>} side={<GitLog lang={lang} items={c.includes.slice(0, 4)} />} />
 
       <H2 id="incluye">{t.includes}</H2>
       <ul className="sp-grid sp-ticks" data-stagger="1">{c.includes.map(x => <li key={x}><Tick />{x}</li>)}</ul>
@@ -276,9 +276,11 @@ export function ServicePage({ lang, slug }: { lang: Lang; slug: string }) {
       {!s.noProcess && (
         <>
           <H2>{t.how}</H2>
-          <ol className="sp-grid sp-steps" data-stagger="1">{t.steps.map(([h, p], i) => <li key={h} className="sp-tile"><span className="sp-num">0{i + 1}</span><strong>{h}</strong>{p}</li>)}</ol>
+          <ol className="sp-grid sp-steps" data-stagger="1">{(c.steps ?? t.steps).map(([h, p], i) => <li key={h} className="sp-tile"><span className="sp-num">0{i + 1}</span><strong>{h}</strong>{p}</li>)}</ol>
         </>
       )}
+
+      {c.guarantee && <><H2>{t.guarantee}</H2><ul className="sp-grid sp-grid-3" data-stagger="1">{c.guarantee.map(([h, p]) => <li key={h} className="sp-tile sp-guarantee"><Tick /><strong>{h}</strong>{p}</li>)}</ul></>}
 
       {s.stack.length > 0 && <><H2>{t.stack}</H2><ul className="sp-tags" data-stagger="1">{s.stack.map(x => <li key={x}>{x}</li>)}</ul></>}
       {projects.length > 0 && <><H2>{t.work}</H2><ProjectCards lang={lang} list={projects} /></>}

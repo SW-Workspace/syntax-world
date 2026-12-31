@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Syntax World",
     short_name: "Syntax World",
-    description: "Webs, apps, bots, automatización, IA, auditorías, diseño y clases.",
+    description: "Auditorías de seguridad para webs y apps hechas con IA. También webs, apps, bots y automatización.",
     start_url: "/",
     display: "standalone",
     background_color: "#07060C",

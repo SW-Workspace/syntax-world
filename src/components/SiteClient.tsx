@@ -11,7 +11,7 @@ type Msg = { id: number; bot: boolean; user: boolean; text: string };
 type Opt = { label: string; off: boolean; go: () => void };
 
 const SERVICE_ACTIONS: Record<string, number> = {
-  bookWeb: 0, bookAuto: 1, bookData: 2, bookAudit: 3, bookLearn: 4, bookDesign: 5, bookSocial: 6,
+  bookAudit: 0, bookWeb: 1, bookAuto: 2, bookData: 3, bookLearn: 4, bookDesign: 5, bookSocial: 6,
 };
 
 function Mark({ id, size }: { id: string; size: number }) {
@@ -110,6 +110,7 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
   menu() {
     const L = this.L();
     return [
+      this.opt(L.o_review, () => { this.setState(p => ({ b: { ...p.b, service: (T as any)[p.lang].services[0] } })); this.askDay(); }),
       this.opt(L.o_book, () => this.askService()),
       this.opt(L.o_serv, () => this.bot(this.L().serv, this.afterInfo())),
       this.opt(L.o_price, () => this.bot(this.L().price, this.afterInfo())),
@@ -209,8 +210,8 @@ export default class SiteClient extends React.Component<{ initialLang: Lang }, S
       <div className="sw-chat" data-l={s.lang}>
         {s.teaser && !s.chatOpen && (
           <div className="sw-teaser">
-            <button type="button" className="sw-teaser-txt" onClick={() => this.openChat(true)}>
-              <span data-i="1" style={{ justifyItems: "start", textAlign: "left" }}><span data-t="es">¿Agendamos 30 min para ver tu proyecto?</span><span data-t="en">Shall we book 30 min to look at your project?</span></span>
+            <button type="button" className="sw-teaser-txt" onClick={() => this.bookService(0)}>
+              <span data-i="1" style={{ justifyItems: "start", textAlign: "left" }}><span data-t="es">¿Hecho con IA? Revisamos su seguridad gratis en 30 min.</span><span data-t="en">Built with AI? We review its security free in 30 min.</span></span>
             </button>
             <button type="button" className="sw-icon-btn" aria-label={s.lang === "es" ? "Cerrar aviso" : "Dismiss"} onClick={() => this.setState({ teaser: false })}>
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

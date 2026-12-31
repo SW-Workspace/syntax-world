@@ -30,7 +30,7 @@ export default function JsonLd({ lang }: { lang: Lang }) {
       currenciesAccepted: "USD",
       areaServed: [{ "@type": "Place", name: "Latinoamérica" }, { "@type": "Country", name: "España" }, { "@type": "Place", name: "Worldwide" }],
       knowsLanguage: ["es", "en"],
-      knowsAbout: ["Desarrollo web", "Next.js", "React", "Node.js", "Python", "PHP", "Swift", "Electron", "Three.js", "Bots de WhatsApp", "Bots de Discord", "Automatización", "Inteligencia artificial", "Análisis de datos", "Diseño UI/UX", "Auditoría de código", "Community management"],
+      knowsAbout: ["Auditoría de seguridad", "Seguridad de aplicaciones web", "Seguridad en productos hechos con IA", "Vibe coding", "Desarrollo web", "Next.js", "React", "Node.js", "Python", "PHP", "Swift", "Electron", "Three.js", "Bots de WhatsApp", "Bots de Discord", "Automatización", "Inteligencia artificial", "Análisis de datos", "Diseño UI/UX", "Auditoría de código", "Community management"],
       sameAs: BRAND.sameAs,
       founder: { "@id": personId("said-ruiz") },
       employee: TEAM.map(p => ({ "@id": personId(p.slug) })),

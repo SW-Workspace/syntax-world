@@ -6,12 +6,14 @@ import { BRAND, SITE_URL, TESTIMONIAL, href, type Lang } from "@/lib/site";
 import { SERVICES } from "@/content/services";
 
 const UI = {
-  es: { home: "Inicio", services: "Servicios", work: "Proyectos", team: "Equipo", book: "Agendar llamada", switch: "EN",
+  es: { home: "Inicio", review: "Revisión gratis", services: "Servicios", work: "Proyectos", team: "Equipo", book: "Agendar llamada", switch: "EN",
+    offer: "¿Tu producto está hecho con IA? Revisamos su seguridad en vivo: 30 min, gratis.", offerGo: "Ver la revisión básica →",
     checks: ["Precio cerrado por escrito", "Respuesta el mismo día", "Hablas con quien lo construye"], note: "30 min, gratis y sin compromiso",
     proof: "Lo que dicen nuestros clientes", proofBy: "Clienta de Mineavatar", proofWhat: "Plataforma de skins para Minecraft",
     ctaH: "Cuéntanos tu idea. Te decimos cómo la haríamos, gratis.", ctaP: "En una llamada de 30 minutos te damos un plan honesto. Después recibes alcance, plazo y precio cerrado por escrito.",
     cta: "Agenda tu llamada gratis", ctaNote: "te leemos hoy mismo, prometido" },
-  en: { home: "Home", services: "Services", work: "Work", team: "Team", book: "Book a call", switch: "ES",
+  en: { home: "Home", review: "Free review", services: "Services", work: "Work", team: "Team", book: "Book a call", switch: "ES",
+    offer: "Built your product with AI? We review its security live: 30 min, free.", offerGo: "See the basic review →",
     checks: ["Fixed price, in writing", "Same-day replies", "Talk to whoever builds it"], note: "30 min, free, no strings attached",
     proof: "What our clients say", proofBy: "Mineavatar client", proofWhat: "Minecraft skin platform",
     ctaH: "Tell us your idea. We'll tell you how we'd build it, free.", ctaP: "On a 30-minute call we give you an honest plan. Then you get scope, timeline and a fixed price in writing.",
@@ -61,8 +63,8 @@ export function GitLog({ lang, items, cmd = "git log --oneline" }: { lang: Lang;
 }
 
 // Page hero: animated glow, staggered intro, optional call to action with the "30 min" note and trust checks.
-export function Hero({ lang, kicker, title, nameFx, lead, action, secondary, side, children }: {
-  lang: Lang; kicker?: React.ReactNode; title: string; nameFx?: string; lead?: string; action?: string; secondary?: React.ReactNode; side?: React.ReactNode; children?: React.ReactNode;
+export function Hero({ lang, kicker, title, nameFx, lead, action, cta, secondary, side, children }: {
+  lang: Lang; kicker?: React.ReactNode; title: string; nameFx?: string; lead?: string; action?: string; cta?: string; secondary?: React.ReactNode; side?: React.ReactNode; children?: React.ReactNode;
 }) {
   const t = UI[lang];
   return (
@@ -76,7 +78,7 @@ export function Hero({ lang, kicker, title, nameFx, lead, action, secondary, sid
         {action && (
           <>
             <div className="sp-actions" data-hero="1">
-              <button type="button" data-action={action} className="sp-btn">{t.cta}</button>
+              <button type="button" data-action={action} className="sp-btn">{cta ?? t.cta}</button>
               {secondary}
             </div>
             <HandNote up>{t.note}</HandNote>
@@ -92,10 +94,12 @@ export function Hero({ lang, kicker, title, nameFx, lead, action, secondary, sid
 // Shared frame for blog, service, project and team pages: header, breadcrumbs (+ BreadcrumbList), social proof,
 // call to action (`action` opens the booking chat with a service already chosen), footer and the booking chat.
 // `accent` and `email` personalise team profiles: the member's colour and their own address in the call to action.
-export default function SubPage({ lang, crumbs, alt, wide, action = "openBooking", ctaTitle, accent, email = BRAND.email, children }: {
-  lang: Lang; crumbs: [name: string, path: string][]; alt: string; wide?: boolean; action?: string; ctaTitle?: string; accent?: string; email?: string; children: React.ReactNode;
+// Every page but the audit's own carries a strip pointing to the lead offer (the free basic security review).
+export default function SubPage({ lang, crumbs, alt, wide, action = "openBooking", cta, ctaTitle, ctaText, accent, email = BRAND.email, children }: {
+  lang: Lang; crumbs: [name: string, path: string][]; alt: string; wide?: boolean; action?: string; cta?: string; ctaTitle?: string; ctaText?: string; accent?: string; email?: string; children: React.ReactNode;
 }) {
   const t = UI[lang], home = href(lang);
+  const audit = SERVICES.find(s => s.action === "bookAudit")!;
   const trail: [string, string][] = [[t.home, home], ...crumbs];
   return (
     <div data-l={lang} className={accent ? "sp sp-member" : "sp"} style={accent ? ({ "--acc": accent } as React.CSSProperties) : undefined}>
@@ -109,6 +113,7 @@ export default function SubPage({ lang, crumbs, alt, wide, action = "openBooking
           <span>{BRAND.name}</span>
         </Link>
         <nav className="sp-nav" aria-label={lang === "es" ? "Principal" : "Main"}>
+          <Link href={`${home}#revision`}>{t.review}</Link>
           <Link href={`${home}#servicios`}>{t.services}</Link>
           <Link href={`${home}#proyectos`}>{t.work}</Link>
           <Link href={`${home}#equipo`}>{t.team}</Link>
@@ -119,6 +124,12 @@ export default function SubPage({ lang, crumbs, alt, wide, action = "openBooking
           <button type="button" data-action={action} className="sp-pill sp-pill-light">{t.book}</button>
         </div>
       </header>
+
+      {action !== audit.action && (
+        <Link href={href(lang, "service", audit[lang].slug)} className="sp-offer">
+          <span>{t.offer}</span> <strong>{t.offerGo}</strong>
+        </Link>
+      )}
 
       <main className={wide ? "sp-main sp-wide" : "sp-main"}>
         <nav aria-label="Breadcrumb" className="sp-crumbs">
@@ -139,9 +150,9 @@ export default function SubPage({ lang, crumbs, alt, wide, action = "openBooking
 
         <aside className="sp-box" data-rise="1">
           <h2>{ctaTitle ?? t.ctaH}</h2>
-          <p>{t.ctaP}</p>
+          <p>{ctaText ?? t.ctaP}</p>
           <div className="sp-actions">
-            <button type="button" data-action={action} className="sp-btn">{t.cta}</button>
+            <button type="button" data-action={action} className="sp-btn">{cta ?? t.cta}</button>
             <a href={`mailto:${email}`} className="sp-ghost">{email}</a>
           </div>
           <HandNote>{t.ctaNote}</HandNote>

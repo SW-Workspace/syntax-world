@@ -4,10 +4,112 @@ import type { Lang } from "@/lib/site";
 // and `action` preselects that service in the chat. `desc` is the one-liner used in JSON-LD and llms.txt;
 // `title` and `description` are what Google shows. `posts` lists blog slugs in either language.
 // `noProcess` hides the "how we work" steps (they describe a build, not classes).
-type Copy = { slug: string; name: string; title: string; desc: string; description: string; lead: string; includes: string[]; forWho: string[]; faq: [q: string, a: string][] };
+// Optional per-service overrides: `cta` (button label), `ctaTitle` and `ctaText` (the closing box), `steps` (its own "how we work")
+// and `guarantee` (shown as its own section).
+type Pair = [title: string, text: string];
+type Copy = { slug: string; name: string; title: string; desc: string; description: string; lead: string; includes: string[]; forWho: string[]; faq: [q: string, a: string][];
+  cta?: string; ctaTitle?: string; ctaText?: string; steps?: Pair[]; guarantee?: Pair[] };
 export type Service = Record<Lang, Copy> & { action: string; stack: string[]; projects: string[]; posts: string[]; noProcess?: true };
 
 export const SERVICES: Service[] = [
+  // The lead offer: the free "Revisión básica de seguridad" (the 30-min call) that leads to the paid full audit.
+  // Prices, deadlines, weekly spots and the three guarantees here are public commitments; the home (markup.json), faq.json and chat-strings.js repeat them.
+  {
+    action: "bookAudit", stack: [],
+    projects: [], posts: [],
+    es: {
+      slug: "auditoria-de-codigo", name: "Auditoría de seguridad para productos hechos con IA",
+      title: "Auditoría de seguridad para webs y apps hechas con IA",
+      desc: "Revisión básica de seguridad gratis (30 min en vivo) y auditoría completa con arreglos antes de lanzar.",
+      description: "Revisamos la seguridad y el funcionamiento de tu web o app hecha con IA antes de lanzarla. Revisión básica gratis de 30 min. Sin hallazgos, no pagas.",
+      lead: "Construiste tu producto con Cursor, Lovable, Bolt o Claude, y funciona. Antes de que lleguen clientes de verdad, comprobamos que también sea seguro y que nada se rompa. Empiezas con una revisión básica de seguridad: 30 minutos en vivo, gratis.",
+      cta: "Reserva tu revisión gratis",
+      ctaTitle: "Empieza por la revisión básica de seguridad: 30 minutos, gratis.",
+      ctaText: "Compartes tu pantalla, revisamos en vivo los cinco puntos críticos y en 48 horas recibes el resumen y el precio cerrado. Solo hacemos 5 por semana.",
+      includes: [
+        "Revisión básica de seguridad: 30 minutos en vivo, gratis.",
+        "Auditoría a fondo de login, permisos, base de datos, claves y API.",
+        "Pruebas de registro, pagos y correos, en móvil y en escritorio.",
+        "Arreglos hechos por nosotros y re-revisión de cada uno.",
+        "Informe priorizado y sin tecnicismos: qué arreglar, por qué y en qué orden.",
+        "Si tu producto usa IA: límites de gasto y defensa ante instrucciones maliciosas (prompt injection).",
+        "Dependencias vulnerables y configuraciones expuestas.",
+        "Rendimiento, SEO técnico y accesibilidad, si los necesitas.",
+        "30 días de cobertura después del lanzamiento.",
+      ],
+      forWho: [
+        "Fundadores que construyeron su producto con IA y están a punto de lanzarlo.",
+        "Negocios que ya tienen usuarios reales y no saben si sus datos están protegidos.",
+        "Equipos y agencias que entregan proyectos hechos con IA y quieren una segunda opinión antes.",
+      ],
+      steps: [
+        ["Revisión básica", "30 minutos en vivo, gratis. Compartes tu pantalla y revisamos juntos los cinco puntos críticos."],
+        ["Resumen y precio cerrado", "En 48 horas, por escrito: lo que vimos, qué haríamos y cuánto cuesta, desde 300 USD. Si prefieres no seguir, no pasa nada."],
+        ["Auditoría y arreglos", "En 7 días auditamos a fondo, corregimos los hallazgos y volvemos a comprobar cada uno."],
+        ["Lanzas con tranquilidad", "Sales a producción con 30 días de cobertura. Y respondemos el mismo día, siempre."],
+      ],
+      guarantee: [
+        ["Sin hallazgos, no pagas", "Si la auditoría completa no encuentra ningún problema real que arreglar, te devolvemos el 100 %."],
+        ["Re-revisión gratis", "Después de los arreglos volvemos a comprobar cada hallazgo, sin costo, hasta que quede cerrado."],
+        ["30 días tras el lanzamiento", "Si algo que revisamos y dimos por bueno falla en producción en los primeros 30 días, lo arreglamos gratis."],
+      ],
+      faq: [
+        ["¿La revisión básica de seguridad es gratis de verdad?", "Sí. Son 30 minutos en vivo por videollamada, sin costo y sin compromiso. Solo hacemos 5 por semana porque las hace el mismo equipo que audita y programa."],
+        ["¿Tengo que darles acceso a mi código?", "Para la revisión básica, no: la hacemos en vivo con tu pantalla compartida. Para la auditoría completa necesitamos acceso al repositorio, que puedes retirar en cuanto terminemos."],
+        ["¿Qué recibo después de la revisión?", "En 48 horas te llega por escrito un resumen de lo que vimos y el precio cerrado de la auditoría completa. Si decides no seguir, te quedas con el resumen."],
+        ["¿Cuánto cuesta la auditoría completa?", "Desde 300 USD. El precio depende del tamaño de tu producto y lo recibes cerrado y por escrito antes de empezar; no cambia salvo que cambie el alcance."],
+        ["¿Cuánto tarda?", "La auditoría completa se entrega en 7 días desde que empezamos. Si los arreglos de tu producto necesitan más tiempo, te damos la fecha por escrito junto con el precio."],
+        ["¿Y si la auditoría no encuentra nada?", "No pagas. Si la auditoría completa no encuentra ningún problema real que arreglar, te devolvemos el 100 %."],
+        ["¿Esto es un pentest o una certificación?", "No. Es una auditoría práctica de seguridad y funcionamiento para lanzar con tranquilidad. Ninguna revisión puede prometer que un producto sea invulnerable, y no emitimos certificaciones como SOC 2 o ISO 27001."],
+      ],
+    },
+    en: {
+      slug: "code-audit", name: "Security audit for AI-built products",
+      title: "Security audit for AI-built websites & apps",
+      desc: "Free basic security review (30 min, live) and a full audit with fixes before you launch.",
+      description: "We check the security and functionality of your AI-built website or app before launch. Free 30-min basic security review. No findings, no fee.",
+      lead: "You built your product with Cursor, Lovable, Bolt or Claude, and it works. Before real customers arrive, we make sure it's also secure and that nothing breaks. You start with a basic security review: 30 minutes, live and free.",
+      cta: "Book your free review",
+      ctaTitle: "Start with the basic security review: 30 minutes, free.",
+      ctaText: "You share your screen, we go through the five critical points live, and within 48 hours you get the summary and a fixed price. We only run 5 a week.",
+      includes: [
+        "Basic security review: 30 minutes, live and free.",
+        "In-depth audit of login, permissions, database, keys and API.",
+        "Sign-up, payment and email tests, on mobile and desktop.",
+        "Fixes done by us, each one re-checked.",
+        "A prioritised, jargon-free report: what to fix, why and in what order.",
+        "If your product uses AI: spending limits and defence against malicious instructions (prompt injection).",
+        "Vulnerable dependencies and exposed configuration.",
+        "Performance, technical SEO and accessibility, if you need them.",
+        "30 days of cover after launch.",
+      ],
+      forWho: [
+        "Founders who built their product with AI and are about to launch it.",
+        "Businesses that already have real users and don't know if their data is protected.",
+        "Teams and agencies shipping AI-built projects who want a second opinion first.",
+      ],
+      steps: [
+        ["Basic review", "30 minutes live, free. You share your screen and we go through the five critical points together."],
+        ["Summary and fixed price", "Within 48 hours, in writing: what we saw, what we'd do and what it costs, from 300 USD. If you'd rather stop there, no hard feelings."],
+        ["Audit and fixes", "Within 7 days we audit in depth, fix the findings and re-check every one."],
+        ["You launch with peace of mind", "You go live with 30 days of cover. And we reply the same day, always."],
+      ],
+      guarantee: [
+        ["No findings, no fee", "If the full audit doesn't find a single real problem to fix, we refund 100%."],
+        ["Free re-check", "After the fixes we check every finding again, at no cost, until it's closed."],
+        ["30 days after launch", "If something we reviewed and approved fails in production in the first 30 days, we fix it free."],
+      ],
+      faq: [
+        ["Is the basic security review really free?", "Yes. It's 30 minutes live over video call, free, no strings attached. We only run 5 a week because the same team that audits and codes runs them."],
+        ["Do I have to give you access to my code?", "Not for the basic review: we do it live with your screen shared. For the full audit we need access to the repository, which you can revoke as soon as we finish."],
+        ["What do I get after the review?", "Within 48 hours you get a written summary of what we saw and a fixed price for the full audit. If you decide not to continue, the summary is yours to keep."],
+        ["How much does the full audit cost?", "From 300 USD. It depends on the size of your product and you get it fixed and in writing before we start; it only changes if the scope does."],
+        ["How long does it take?", "The full audit is delivered within 7 days of starting. If your product's fixes need longer, we give you the date in writing along with the price."],
+        ["What if the audit finds nothing?", "You don't pay. If the full audit doesn't find a single real problem to fix, we refund 100%."],
+        ["Is this a pentest or a certification?", "No. It's a practical security and functionality audit so you can launch with confidence. No review can promise a product is unbreakable, and we don't issue certifications such as SOC 2 or ISO 27001."],
+      ],
+    },
+  },
   {
     action: "bookWeb", stack: ["React", "Next.js", "Node", "PHP", "Swift", "Electron", "PostgreSQL", "Supabase", "Three.js"],
     projects: ["mineavatar", "flomeco", "oficodex"], posts: ["cuanto-cuesta-una-pagina-web", "how-much-does-a-website-cost"],
@@ -24,6 +126,7 @@ export const SERVICES: Service[] = [
         "Apps de escritorio para Mac con Swift, o multiplataforma con Electron.",
         "Integraciones con WhatsApp, Google Calendar, tu CRM o pasarelas de pago.",
         "SEO técnico desde el primer día: velocidad, metadatos y datos estructurados.",
+        "Revisión de seguridad antes del lanzamiento, incluida.",
         "Despliegue y dominio: te lo entregamos funcionando.",
       ],
       forWho: [
@@ -50,6 +153,7 @@ export const SERVICES: Service[] = [
         "Mac desktop apps in Swift, or cross-platform with Electron.",
         "Integrations with WhatsApp, Google Calendar, your CRM or payment gateways.",
         "Technical SEO from day one: speed, metadata and structured data.",
+        "A security review before launch, included.",
         "Deployment and domain: we hand it over working.",
       ],
       forWho: [
@@ -163,58 +267,6 @@ export const SERVICES: Service[] = [
       faq: [
         ["What do I need to get started?", "Access to the data you already have, even if it's messy, and the questions you want answered. We'll handle the tidying up."],
         ["Do I need to know about data or code?", "No. We give you the conclusions in plain language and, if you want, a dashboard you can check yourself."],
-      ],
-    },
-  },
-  {
-    action: "bookAudit", stack: [],
-    projects: [], posts: [],
-    es: {
-      slug: "auditoria-de-codigo", name: "Auditorías de código, rendimiento y seguridad",
-      title: "Auditoría de código, rendimiento, SEO y seguridad web",
-      desc: "Qué arreglar, por qué importa y en qué orden.",
-      description: "Revisamos el código, la velocidad, el SEO, la accesibilidad y la seguridad de tu web o app. Recibes qué arreglar, por qué importa y en qué orden.",
-      lead: "Revisamos el código, la velocidad y la seguridad de lo que ya tienes. Recibes un informe con qué arreglar, por qué importa y en qué orden hacerlo, en un lenguaje que se entiende.",
-      includes: [
-        "Calidad del código: estructura, errores frecuentes y deuda técnica.",
-        "Rendimiento: velocidad de carga y Core Web Vitals.",
-        "Seguridad: dependencias vulnerables, configuraciones expuestas y malas prácticas.",
-        "SEO técnico y accesibilidad.",
-        "Un informe priorizado: qué arreglar, por qué y en qué orden.",
-        "Si quieres, también aplicamos las correcciones.",
-      ],
-      forWho: [
-        "Negocios cuya web o app va lenta o falla y no saben por qué.",
-        "Quien heredó un proyecto de otro desarrollador y quiere saber en qué estado está.",
-        "Equipos que van a lanzar y quieren una segunda opinión antes.",
-      ],
-      faq: [
-        ["¿Tengo que darles acceso a mi código?", "Para revisar el código, sí. Para rendimiento, SEO y accesibilidad podemos empezar solo con la URL pública."],
-        ["¿Qué recibo al final?", "Un informe con cada problema, por qué importa y en qué orden conviene arreglarlo, explicado sin tecnicismos."],
-      ],
-    },
-    en: {
-      slug: "code-audit", name: "Code, performance & security audits",
-      title: "Code, performance, SEO & security audit",
-      desc: "What to fix, why it matters and in what order.",
-      description: "We review the code, speed, SEO, accessibility and security of your website or app. You get what to fix, why it matters and in what order.",
-      lead: "We review the code, speed and security of what you already have. You get a report with what to fix, why it matters and in what order, in language you can understand.",
-      includes: [
-        "Code quality: structure, common bugs and technical debt.",
-        "Performance: load speed and Core Web Vitals.",
-        "Security: vulnerable dependencies, exposed configuration and bad practices.",
-        "Technical SEO and accessibility.",
-        "A prioritised report: what to fix, why and in what order.",
-        "If you want, we apply the fixes too.",
-      ],
-      forWho: [
-        "Businesses whose website or app is slow or breaking and don't know why.",
-        "Anyone who inherited a project from another developer and wants to know its state.",
-        "Teams about to launch who want a second opinion first.",
-      ],
-      faq: [
-        ["Do I have to give you access to my code?", "To review the code, yes. For performance, SEO and accessibility we can start with just the public URL."],
-        ["What do I get at the end?", "A report with every issue, why it matters and in what order to fix it, explained without jargon."],
       ],
     },
   },
