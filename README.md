@@ -1,6 +1,6 @@
 # Syntax World
 
-Sitio web de [Syntax World](https://github.com/JunLovin): webs, apps, bots, automatización, IA, auditorías, diseño y clases.
+Sitio web de [Syntax World](https://github.com/JunLovin): auditorías de seguridad para webs y apps hechas con IA, y también webs, apps, bots, automatización, diseño y clases.
 
 Hecho con **Next.js 15 (App Router)**, desplegado en **Vercel**.
 
@@ -28,6 +28,16 @@ npm run build   # build de producción
 | `src/components/pages.tsx` | Páginas de blog, proyecto (`/proyectos/…`, `/en/projects/…`) y equipo (`/equipo/…`, `/en/team/…`) |
 | `src/components/JsonLd.tsx` | Datos estructurados (Organization, Person, FAQPage, servicios) |
 | `src/app/sitemap.ts`, `robots.ts`, `manifest.ts`, `llms.txt` | SEO y visibilidad en buscadores con IA |
+
+## La oferta
+
+La web gira en torno a una oferta, y sus condiciones son compromisos públicos:
+
+- **Revisión básica de seguridad** (entrada): la llamada gratis de 30 min, en vivo con pantalla compartida. Máximo 5 por semana. En 48 h llega el resumen y el precio cerrado.
+- **Auditoría de Lanzamiento Seguro** (de pago): desde 300 USD, en 7 días, con arreglos incluidos.
+- **Triple garantía**: sin hallazgos no pagas, re-revisión gratis de cada arreglo y 30 días de cobertura tras el lanzamiento.
+
+Si cambia un precio, un plazo, los cupos o una garantía, hay que cambiarlo en cuatro sitios: `src/content/services.ts` (el primer servicio), `src/content/markup.json` (portada), `src/content/faq.json` y `src/lib/chat-strings.js`. `src/lib/llms.ts` y `src/lib/site.ts` también los mencionan.
 
 ## SEO
 
