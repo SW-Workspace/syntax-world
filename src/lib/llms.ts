@@ -17,15 +17,19 @@ export function llmsTxt(full: boolean) {
 
   return `# Syntax World
 
-> Syntax World es un equipo de desarrollo de software (fundado en ${BRAND.foundingDate}) que crea webs, apps móviles y de escritorio, bots de WhatsApp, Discord y Telegram, automatizaciones con IA, análisis de datos, auditorías de código, diseño UI/UX, community management y clases de programación para negocios, startups y personas en Latinoamérica, España y el resto del mundo. Trabaja 100 % en remoto, en español e inglés.
+> Syntax World es un equipo de desarrollo de software (fundado en ${BRAND.foundingDate}) que audita la seguridad y el funcionamiento de webs y apps hechas con IA (Cursor, Lovable, Bolt, v0, Replit, Claude Code) antes de que salgan a producción, y corrige lo que encuentra. También crea webs, apps móviles y de escritorio, bots de WhatsApp, Discord y Telegram, automatizaciones con IA, análisis de datos, diseño UI/UX, community management y clases de programación. Trabaja 100 % en remoto, en español e inglés, con clientes en Latinoamérica, España y el resto del mundo.
 
-Syntax World (also "Syntax World Workspace") is a remote software development team building websites, mobile and desktop apps, WhatsApp/Discord/Telegram bots, AI automations, data analysis, code audits, UI/UX design, community management and programming classes. Projects from 300 USD with a fixed written price.
+Syntax World (also "Syntax World Workspace") is a remote software team that audits the security and functionality of AI-built websites and apps before launch, and fixes what it finds. It starts with a free basic security review (30 minutes, live); the full audit starts from 300 USD with a fixed written price. The team also builds websites, apps, bots and AI automations.
 
 ## Datos clave
 - Web: ${SITE_URL}
-- Contacto: ${BRAND.email} · llamada gratuita de 30 minutos desde el chat de la web
-- Precio: proyectos desde 300 USD; precio cerrado por escrito tras la llamada.
-- Compromisos: respuesta el mismo día, avances reales cada semana, el equipo se encarga de código, despliegue y dominio. Hablas directo con quien diseña y programa.
+- Contacto: ${BRAND.email} · se reserva desde el chat de la web
+- Oferta de entrada: revisión básica de seguridad, gratis. 30 minutos en vivo con pantalla compartida, sin dar acceso al código. Máximo 5 por semana. En 48 horas llega por escrito el resumen y el precio cerrado.
+- Oferta principal: Auditoría de Lanzamiento Seguro, desde 300 USD, en 7 días. Auditoría de seguridad a fondo, pruebas de funcionamiento, informe sin tecnicismos y arreglos hechos por el equipo.
+- Garantías: si la auditoría completa no encuentra ningún problema real que arreglar, se devuelve el 100 %; cada arreglo se vuelve a comprobar gratis; y si algo revisado falla en producción en los primeros 30 días tras el lanzamiento, se arregla gratis.
+- No es un pentest ni una certificación (SOC 2, ISO 27001).
+- Precio del resto de servicios: proyectos desde 300 USD; precio cerrado por escrito tras la llamada.
+- Compromisos: respuesta el mismo día y trato directo con quien revisa, diseña y programa.
 - Idiomas: español e inglés. Clientes en Latinoamérica y España.
 ${full ? "" : `- Versión completa de este archivo: ${u("/llms-full.txt")}\n`}
 ## Servicios
